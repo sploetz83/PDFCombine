@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Combine</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="img/logo.avif" alt="Gutshof Ei Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-sub">PDF Combine</span>
+            </div>
+        </div>
+        <p class="subtitle">PDFs hochladen, Seiten sortieren, zusammenführen</p>
+    </header>
+
+    <main>
+        <div id="upload-zone" class="upload-zone">
+            <input type="file" id="file-input" multiple accept=".pdf" hidden>
+            <div class="upload-content">
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M12 16V4m0 0L8 8m4-4l4 4"/>
+                    <path d="M3 20h18"/>
+                    <rect x="2" y="14" width="20" height="8" rx="2" fill="none"/>
+                </svg>
+                <p class="upload-text">PDF Hinzufügen</p>
+                <p class="upload-hint">Dateien hierher ziehen oder klicken</p>
+            </div>
+        </div>
+
+        <div id="loading-bar" class="loading-bar" hidden>
+            <div class="loading-bar-fill"></div>
+        </div>
+
+        <section id="pages-section" class="section" hidden>
+            <div class="section-header">
+                <h2>Seiten</h2>
+                <button id="clear-all-btn" class="btn-text">Alle entfernen</button>
+            </div>
+            <div id="page-grid" class="page-grid"></div>
+
+            <div class="action-bar" id="action-bar">
+                <span id="page-count" class="page-count"></span>
+                <div class="action-row">
+                    <div class="filename-wrapper">
+                        <input type="text" id="filename-input" class="filename-input" placeholder="combined" spellcheck="false">
+                        <span class="filename-ext">.pdf</span>
+                    </div>
+                    <button id="combine-btn" class="combine-btn">Zusammenführen &amp; Download</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="deleted-section" class="section deleted-section" hidden>
+            <div class="section-header">
+                <h2>Gelöscht</h2>
+                <button id="clear-deleted-btn" class="btn-text">Endgültig löschen</button>
+            </div>
+            <div id="deleted-grid" class="page-grid deleted-grid"></div>
+        </section>
+    </main>
+
+    <!-- CDN Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- App Modules -->
+    <script type="module" src="js/pdf-manager.js"></script>
+    <script type="module" src="js/merge.js"></script>
+    <script type="module" src="js/drag-drop.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --accent: #6B4F3A;
+    --accent-hover: #54392A;
+    --accent-light: #D4C4A8;
+    --bg: #FAF7F2;
+    --card-bg: #FFFFFF;
+    --text: #3B2F21;
+    --text-muted: #8C7A66;
+    --border: #D4C4A8;
+    --border-light: #E8DFD0;
+    --shadow: 0 1px 4px rgba(59, 47, 33, 0.08);
+    --shadow-md: 0 4px 16px rgba(59, 47, 33, 0.12);
+    --radius: 8px;
+    --danger: #A0522D;
+    --danger-hover: #8B4513;
+    --green: #5C7A4A;
+    --green-hover: #4A6339;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 2rem;
+}
+
+header {
+    text-align: center;
+    padding: 1.5rem 1rem 1.25rem;
+    border-bottom: none;
+    background: var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+}
+
+.logo-text {
+    text-align: left;
+}
+
+.logo-sub {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 0;
+}
+
+/* Sections */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section[hidden] {
+    display: none;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.section-header h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background 0.15s;
+}
+
+.btn-text:hover {
+    background: rgba(160, 82, 45, 0.08);
+}
+
+/* Upload Zone */
+.upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 3rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    background: var(--card-bg);
+    margin-bottom: 1.5rem;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+    border-color: var(--accent);
+    background: #F5EFE4;
+}
+
+.upload-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+}
+
+.upload-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.upload-hint {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+.upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Loading Bar */
+.loading-bar {
+    height: 3px;
+    background: var(--border-light);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.loading-bar[hidden] {
+    display: none;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* Page Grid */
+.page-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+    min-height: 40px;
+}
+
+.page-grid.deleted-grid {
+    opacity: 0.7;
+}
+
+/* Page Card */
+.page-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    position: relative;
+    cursor: grab;
+    transition: box-shadow 0.2s, transform 0.15s;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.page-card .canvas-wrapper {
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+}
+
+.page-card .card-actions {
+    margin-top: auto;
+}
+
+.page-card canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Card footer (page number + label) */
+.card-footer {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    border-top: 1px solid var(--border-light);
+}
+
+.page-number {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+/* Card action buttons */
+.card-actions {
+    display: flex;
+    gap: 4px;
+    padding: 4px 8px 6px;
+    justify-content: flex-end;
+}
+
+.card-btn {
+    width: 30px;
+    height: 26px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg);
+    color: var(--accent);
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+}
+
+.card-btn:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.card-btn.remove-btn {
+    color: var(--danger);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.card-btn.remove-btn:hover {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+}
+
+.card-btn.restore-btn {
+    background: rgba(92, 122, 74, 0.7);
+}
+
+.card-btn.restore-btn:hover {
+    background: var(--green);
+}
+
+.card-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.page-label {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+/* SortableJS drag states */
+.sortable-ghost {
+    opacity: 0.25;
+}
+
+.sortable-chosen {
+    transform: scale(1.04);
+    box-shadow: var(--shadow-md);
+}
+
+.sortable-drag {
+    box-shadow: 0 8px 24px rgba(59, 47, 33, 0.2);
+}
+
+/* Action Bar (inline, not fixed) */
+.action-bar {
+    margin-top: 1rem;
+    padding: 14px 16px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.page-count {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.action-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: nowrap;
+}
+
+.filename-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius) 0 0 var(--radius);
+    background: var(--bg);
+    overflow: hidden;
+    transition: border-color 0.15s;
+}
+
+.filename-wrapper:focus-within {
+    border-color: var(--accent);
+}
+
+.filename-input {
+    border: none;
+    padding: 9px 4px 9px 12px;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: transparent;
+    width: 140px;
+    outline: none;
+}
+
+.filename-ext {
+    padding: 9px 10px 9px 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    background: transparent;
+    user-select: none;
+}
+
+.combine-btn {
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+    padding: 9px 20px;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+
+.combine-btn:hover {
+    background: var(--accent-hover);
+}
+
+.combine-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Deleted Section */
+.deleted-section {
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--border);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .page-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+    }
+
+    .action-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .action-row {
+        flex-wrap: wrap;
+    }
+
+    .filename-input {
+        width: 100%;
+        border-radius: var(--radius) 0 0 var(--radius);
+    }
+
+    .combine-btn {
+        flex: 1;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+}
